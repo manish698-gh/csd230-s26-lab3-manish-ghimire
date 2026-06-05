@@ -19,7 +19,9 @@ public class CartEntity {
             inverseJoinColumns = @JoinColumn(name = "product_id")
     )
     private Set<ProductEntity> products = new LinkedHashSet<>();
-
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private UserEntity user;
     /**
      * Helper method to maintain the bi-directional relationship.
      * This ensures that when a product is added to a cart,
@@ -35,6 +37,10 @@ public class CartEntity {
     public void setId(Long id) { this.id = id; }
     public Set<ProductEntity> getProducts() { return products; }
     public void setProducts(Set<ProductEntity> products) { this.products = products; }
+
+    public UserEntity getUser() { return user; }
+    public void setUser(UserEntity user) { this.user = user; }
+
 
     @Override
     public String toString() {
